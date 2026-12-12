@@ -1,8 +1,8 @@
 const demos = {
   lock: [
+    [257008189, "Neon tunnel"],
     [257008190, "Lake at dusk"],
     [257008187, "Sunset at sea"],
-    [257008189, "Neon tunnel"],
   ],
   desktop: [
     [257032309, "Rocky coast"],
@@ -14,7 +14,6 @@ const demos = {
 
 const preview = document.querySelector("#preview");
 const video = document.querySelector("#wallpaper-preview");
-const screen = preview.querySelector(".preview-screen");
 const title = preview.querySelector(".demo-title");
 const surfaceButtons = preview.querySelectorAll("[data-surface][aria-pressed]");
 const play = document.querySelector("#preview-play");
@@ -36,7 +35,6 @@ function render() {
   const label = surface === "lock" ? "Lock screen" : "Desktop";
   video.poster = `media/demo-${id}.webp`;
   video.setAttribute("aria-label", `${name} — ${label} wallpaper preview`);
-  screen.dataset.surface = surface;
   const detail = document.createElement("span");
   detail.textContent = ` · ${label} ${index + 1}/${demos[surface].length}`;
   title.replaceChildren(name, detail);
@@ -53,12 +51,8 @@ function updatePlayback() {
   }
   if (!video.hasAttribute("src")) {
     const [id] = demos[surface][index];
-    if (id === 257008190) {
-      // The short hero loop holds on the lock screen.
-      video.src = `media/${wide.matches ? "lake-hd.webm" : "lake-480.webm"}`;
-    } else {
-      video.src = `https://cdn.akamai.steamstatic.com/steam/apps/${id}/movie480_vp9.webm`;
-    }
+    const quality = id === 257008189 && wide.matches ? "_max" : "480";
+    video.src = `https://cdn.akamai.steamstatic.com/steam/apps/${id}/movie${quality}_vp9.webm`;
   }
   video.play().catch(error => {
     // Switching demos or leaving the viewport can interrupt play().
