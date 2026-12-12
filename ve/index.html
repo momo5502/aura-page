@@ -1,226 +1,148 @@
-<!DOCTYPE html>
-<html lang="en" class="h-full">
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-  <title>Aura - Animated Windows Wallpapers</title>
-  <meta name="description" content="Animated wallpapers for your Windows desktop & lockscreen" />
-  <meta name="keywords" content="desktop, lockscreen, windows, animated, live-wallaper, wallpaper" />
-
-  <meta property="og:title" content="Aura" />
-  <meta property="og:description" content="Animated wallpapers for your Windows desktop & lockscreen." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://aura.li/" />
-  <meta property="og:image" content="https://aura.li/cover.png" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Aura" />
-  <meta name="twitter:description" content="Animated wallpapers for your Windows desktop & lockscreen." />
-  <meta name="twitter:image" content="https://aura.li/cover.png" />
-
-  <link rel="icon" type="image/x-icon" href="https://aura.li/favicon.ico">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <title>Aura Wallpaper — Animated Windows lock screen and desktop</title>
+  <meta name="description" content="Play videos on your Windows lock screen and desktop. Use YouTube, local videos, or a web page, with separate layouts for multiple displays.">
+  <link rel="canonical" href="https://aura.li/ve/">
+  <link rel="icon" href="../favicon.ico">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aura Wallpaper">
+  <meta property="og:description" content="Animated wallpapers for your Windows lock screen and desktop.">
+  <meta property="og:url" content="https://aura.li/ve/">
+  <meta property="og:image" content="https://aura.li/ve/media/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="preview.js"></script>
 </head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="./"><img src="../favicon.ico" width="32" height="32" alt=""> Aura Wallpaper</a>
+    <nav aria-label="Main">
+      <a href="#layouts">Layouts</a>
+      <a href="#faq">FAQ</a>
+      <a class="store-link" href="https://store.steampowered.com/app/2726120/Aura_Wallpaper/">Steam <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-<body class="h-full tracking-normal text-sky-500 bg-cover bg-fixed"
-  style="background-image: url('https://aura.li/header.png'); background-position-x: center;">
-  <div class="md:h-full flex flex-col">
-    <div
-      class="p-4 md:p-12 lg:p-24 flex-1 h-full md:mt-[-5%] w-full container mx-auto flex flex-col md:flex-row items-center gap-4 md:gap-12 lg:gap-24">
-
-      <div class="p-4 w-full flex-1 md:flex flex-col justify-center md:overflow-y-hidden">
-        <h1
-          class="drop-shadow-2xl my-4 text-3xl md:text-5xl text-white opacity-75 font-bold leading-tight text-center md:text-left">
-          <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-500 to-blue-600">Aura</span> Wallpaper
-        </h1>
-        <p class="drop-shadow-2xl leading-normal text-base md:text-2xl mb-8 text-center md:text-left">
-          Live wallpapers for your Windows desktop & lockscreen
-        </p>
-
-        <iframe src="https://store.steampowered.com/widget/2726120" class="w-full" height="190"
-          frameborder="0"></iframe>
-      </div>
-
-      <style>
-        :root {
-          --screen-color: #16191d;
-          --screen-border: 12px;
-        }
-
-        .screen-display {
-          margin: auto;
-          width: 100%;
-          border-radius: 22px;
-          padding: var(--screen-border);
-          box-shadow: 0 0 8px var(--screen-color), 0 0 8px rgba(0, 110, 255, 0.37);
-          background: var(--screen-color);
-        }
-
-        .screen-display>.screen-border {
-          position: relative;
-        }
-
-        .screen-display>.screen-border,
-        .screen-display>.screen-border>* {
-          background: var(--screen-color);
-          border-radius: 10px;
-        }
-
-        .screen-display>.screen-border>* {
-          width: 100%;
-          aspect-ratio: 16/9;
-          transition: opacity 0.6s ease-in-out;
-          opacity: 1;
-        }
-
-        .screen-display>.screen-border>.off {
-          opacity: 0;
-        }
-
-        .screen-display>.screen-border>.front-detached {
-          top: 0;
-          left: 0;
-          position: absolute;
-        }
-
-        .screen-stand {
-          width: 7%;
-          height: 40px;
-          background: var(--screen-color);
-          margin: auto;
-          box-shadow: 0 0 8px var(--screen-color);
-        }
-
-        .screen-desk {
-          width: 30%;
-          height: 15px;
-          background: var(--screen-color);
-          border-radius: 10px;
-          margin: auto;
-          box-shadow: 0 0 8px var(--screen-color);
-        }
-      </style>
-
-      <div class="p-4 w-full flex-1">
-        <div class="screen-display">
-          <div class="screen-border">
-            <video id="screen" muted></video>
-            <video id="other-screen" class="front-detached off" muted></video>
-          </div>
+  <main id="content">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow platform"><span></span> Windows 10 &amp; 11</p>
+        <h1 id="hero-title">Your lock screen, <em>alive.</em></h1>
+        <p class="lede">Play videos on your Windows lock screen and desktop. Choose a different wallpaper for each, and decide how it fills your displays.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://store.steampowered.com/app/2726120/Aura_Wallpaper/">Get it on Steam <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#layouts">Explore layouts <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="screen-stand"></div>
-        <div class="screen-desk"></div>
       </div>
-    </div>
 
-    <div class="p-4 md:px-12 lg:px-24 container mx-auto text-sm text-center md:text-left fade-in">
-      <a class="text-gray-500 no-underline hover:no-underline" href="#">&copy; 2024 momo5502 </a>
-      - <a href="mailto:mauriceheumann@gmail.com">Contact</a>
-    </div>
+      <figure class="preview" id="preview" aria-label="Aura wallpaper demos">
+        <div class="preview-top">
+          <div class="preview-tabs" role="group" aria-label="Preview surface" hidden>
+            <button type="button" data-surface="lock" aria-pressed="true">Lock screen</button>
+            <button type="button" data-surface="desktop" aria-pressed="false">Desktop</button>
+          </div>
+          <span class="preview-label">Aura in action</span>
+        </div>
+        <div class="preview-screen" data-surface="lock">
+          <video id="wallpaper-preview" muted playsinline loop preload="none" poster="media/demo-257008190.webp" aria-label="Video wallpaper preview"></video>
+        </div>
+        <figcaption class="preview-bottom">
+          <span class="demo-title" aria-live="polite">Lake at dusk <span>· Lock screen</span></span>
+          <div class="preview-controls" hidden>
+            <button type="button" id="preview-play" aria-controls="wallpaper-preview">Play</button>
+            <button type="button" id="preview-next" aria-controls="wallpaper-preview">Next demo <span aria-hidden="true">→</span></button>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
 
-  </div>
+    <section class="section shell layout-section" id="layouts" aria-labelledby="layout-title">
+      <div class="section-copy">
+        <p class="eyebrow">Display layouts</p>
+        <h2 id="layout-title">One display or all of them.</h2>
+        <p>Keep the video on one display, span it across your setup, or play the same video on every screen. Set the layout separately for your desktop and lock screen.</p>
+      </div>
+      <fieldset class="layout-demo">
+        <legend class="sr-only">Preview a display layout</legend>
+        <div class="layout-options">
+          <label><input id="layout-single" type="radio" name="layout"><span>One display</span></label>
+          <label><input id="layout-span" type="radio" name="layout" checked><span>Span</span></label>
+          <label><input id="layout-repeat" type="radio" name="layout"><span>Repeat</span></label>
+        </div>
+        <div class="displays" aria-hidden="true">
+          <div class="display"><div class="display-screen"></div></div>
+          <div class="display"><div class="display-screen"></div></div>
+        </div>
+        <p class="layout-caption" data-layout="single">Play on the main display, or on the display where you sign in.</p>
+        <p class="layout-caption" data-layout="span">Use both displays as one wide wallpaper.</p>
+        <p class="layout-caption" data-layout="repeat">Play a full copy of the same wallpaper on each display.</p>
+      </fieldset>
+    </section>
 
-  <script>
-    const shuffleArray = array => {
-      for (let i = array.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temp = array[i];
-        array[i] = array[j];
-        array[j] = temp;
-      }
-    }
+    <section class="section shell sources" id="sources" aria-labelledby="source-title">
+      <div class="section-copy">
+        <p class="eyebrow">Wallpaper sources</p>
+        <h2 id="source-title">Pick something you want to see.</h2>
+        <dl class="source-list">
+          <div><dt>YouTube</dt><dd>Browse in Aura, choose the moment you want to start at, then set the video for the desktop, lock screen, or both.</dd></div>
+          <div><dt>Local file</dt><dd>Choose a video or HTML file already on your PC.</dd></div>
+          <div><dt>Web page</dt><dd>Paste a URL to use a page as your wallpaper.</dd></div>
+        </dl>
+      </div>
+      <figure class="settings-shot">
+        <img src="media/wallpaper-picker.webp" width="840" height="500" loading="lazy" alt="Aura's Change wallpaper dialog with buttons to browse files or YouTube, and a field for a link.">
+        <figcaption>Aura Settings · Change wallpaper</figcaption>
+      </figure>
+    </section>
 
-    const videos = [
-      "https://cdn.akamai.steamstatic.com/steam/apps/257008189/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257008187/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257008191/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257008190/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257008192/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257032307/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257032308/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257032309/movie480_vp9.webm",
-      "https://cdn.akamai.steamstatic.com/steam/apps/257032310/movie480_vp9.webm",
-    ];
+    <section class="section shell faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-copy">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Good to know.</h2>
+        <a class="text-link" href="https://discord.com/invite/vCmFNUKkKG">Ask in Discord <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>Will it keep playing while I game?</summary>
+          <p>Turn on <strong>Pause during games</strong> in Settings to let Aura pause desktop playback when it detects a game.</p>
+        </details>
+        <details>
+          <summary>Can each display have a different video?</summary>
+          <p>You can choose different videos for the desktop and lock screen. Repeat uses the same video on every display; Aura does not yet support a different video per monitor.</p>
+        </details>
+        <details>
+          <summary>Which versions of Windows does it support?</summary>
+          <p>Aura supports 64-bit Windows 10 and Windows 11. You need internet access for YouTube and other online sources.</p>
+        </details>
+        <details>
+          <summary>Why does Windows ask for administrator permission?</summary>
+          <p>Changing <strong>Start with Windows</strong> can require administrator permission. With startup and lock-screen wallpaper enabled, Aura can start before sign-in and Windows Fast Startup is turned off.</p>
+        </details>
+        <details>
+          <summary>How do I stop playback or uninstall Aura?</summary>
+          <p>Choose <strong>Exit</strong> from Aura’s notification-area menu to stop playback. To remove Aura, turn off <strong>Start with Windows</strong>, exit, then uninstall it through your Steam Library.</p>
+        </details>
+      </div>
+    </section>
 
-    shuffleArray(videos);
+    <section class="shell closing" aria-label="Get Aura Wallpaper">
+      <div><h2>Make it your wallpaper.</h2><p>Available on Steam for Windows.</p></div>
+      <a class="button primary" href="https://store.steampowered.com/app/2726120/Aura_Wallpaper/">Get it on Steam <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
 
-    const frontScreen = document.getElementById("other-screen");
-
-    const screen = {
-      video: document.getElementById("screen"),
-      otherVideo: frontScreen,
-      almostFinished: Promise.resolve(),
-      loaded: Promise.resolve(),
-      loadResolver: () => { },
-    };
-
-    async function scheduleVideo(src) {
-      screen.loaded = new Promise((resolve) => {
-        screen.loadResolver = resolve;
-      });
-
-      screen.otherVideo.src = src;
-
-      playVideo();
-    }
-
-    function playVideo() {
-      console.log("play")
-      Promise.all([screen.almostFinished, screen.loaded]).then(displayVideo);
-    }
-
-    function scheduleNextVideo() {
-      console.log("scheduling...");
-      const currentIndex = videos.indexOf(screen.video.src);
-      const newIndex = (currentIndex + 1) % videos.length;
-
-      scheduleVideo(videos[newIndex]);
-    }
-
-    function displayVideo() {
-      console.log("displaying video");
-      const currentScreen = screen.video;
-      const newScreen = screen.otherVideo;
-
-      screen.video = newScreen;
-      screen.otherVideo = currentScreen;
-
-      screen.video.play();
-
-      screen.almostFinished = new Promise(resolve => {
-        setTimeout(() => {
-          console.log("Almost finished!");
-          resolve();
-        }, screen.video.duration * 1000 - 600);
-      });
-
-        if (screen.video == frontScreen) {
-          frontScreen.classList.remove("off");
-        } else {
-          frontScreen.classList.add("off");
-        }
-
-        setTimeout(scheduleNextVideo, 1000);
-    }
-
-    function onVideoLoaded() {
-      if (this != screen.otherVideo) {
-        return;
-      }
-
-      console.log("load finished!");
-      screen.loadResolver();
-    }
-
-    screen.video.addEventListener('loadeddata', onVideoLoaded, false);
-    screen.otherVideo.addEventListener('loadeddata', onVideoLoaded, false);
-
-    scheduleNextVideo();
-  </script>
+  <footer class="site-footer shell">
+    <p>Aura Wallpaper · momo5502</p>
+    <nav aria-label="Support">
+      <a href="https://steamcommunity.com/app/2726120/discussions/">Steam Discussions</a>
+      <a href="https://discord.com/invite/vCmFNUKkKG">Discord</a>
+      <a href="mailto:mauriceheumann@gmail.com">Contact</a>
+    </nav>
+  </footer>
 </body>
-
 </html>
