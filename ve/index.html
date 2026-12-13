@@ -65,7 +65,7 @@
       <div class="section-copy">
         <p class="eyebrow">Display layouts</p>
         <h2 id="layout-title">One display or all of them.</h2>
-        <p>Keep the video on one display, span it across your setup, or play the same video on every screen. Set the layout separately for your desktop and lock screen.</p>
+        <p>Use one display, span a wallpaper across your setup, repeat it on every display, or choose a different wallpaper for each. Set the layout separately for your desktop and lock screen.</p>
       </div>
       <fieldset class="layout-demo">
         <legend class="sr-only">Preview a display layout</legend>
@@ -73,6 +73,7 @@
           <label><input id="layout-single" type="radio" name="layout"><span>One display</span></label>
           <label><input id="layout-span" type="radio" name="layout" checked><span>Span</span></label>
           <label><input id="layout-repeat" type="radio" name="layout"><span>Repeat</span></label>
+          <label><input id="layout-custom" type="radio" name="layout"><span>Per display</span></label>
         </div>
         <div class="displays" aria-hidden="true">
           <div class="display"><div class="display-screen"></div></div>
@@ -81,6 +82,7 @@
         <p class="layout-caption" data-layout="single">Play on the main display, or on the display where you sign in.</p>
         <p class="layout-caption" data-layout="span">Use both displays as one wide wallpaper.</p>
         <p class="layout-caption" data-layout="repeat">Play a full copy of the same wallpaper on each display.</p>
+        <p class="layout-caption" data-layout="custom">Choose a different wallpaper on each display.</p>
       </fieldset>
     </section>
 
@@ -89,14 +91,14 @@
         <p class="eyebrow">Wallpaper sources</p>
         <h2 id="source-title">Pick something you want to see.</h2>
         <dl class="source-list">
-          <div><dt>YouTube</dt><dd>Browse in Aura, choose the moment you want to start at, then set the video for the desktop, lock screen, or both.</dd></div>
+          <div><dt>YouTube</dt><dd>Browse in Aura, choose the moment you want to start at, and use the video as your desktop or lock-screen wallpaper.</dd></div>
           <div><dt>Local file</dt><dd>Choose a video or HTML file already on your PC.</dd></div>
           <div><dt>Web page</dt><dd>Paste a URL to use a page as your wallpaper.</dd></div>
         </dl>
       </div>
       <figure class="settings-shot">
-        <img src="media/wallpaper-picker.webp" width="840" height="500" loading="lazy" alt="Aura's Change wallpaper dialog with buttons to browse files or YouTube, and a field for a link.">
-        <figcaption>Aura Settings · Change wallpaper</figcaption>
+        <img src="media/wallpaper-picker.webp" width="1040" height="690" loading="lazy" alt="Aura’s lock-screen wallpaper picker for display 2, with options to browse files or YouTube, enter a link, choose No wallpaper, or use the default.">
+        <figcaption>Aura · Change wallpaper for display 2</figcaption>
       </figure>
     </section>
 
@@ -113,7 +115,7 @@
         </details>
         <details>
           <summary>Can each display have a different video?</summary>
-          <p>You can choose different videos for the desktop and lock screen. Repeat uses the same video on every display; Aura does not yet support a different video per monitor.</p>
+          <p>Yes. On the Desktop or Lock screen tab, set <strong>Display layout</strong> to <strong>Different wallpaper on each display</strong>, then choose a wallpaper for each display. If you choose <strong>No wallpaper</strong> for the display showing Windows sign-in, that display still uses your lock-screen default.</p>
         </details>
         <details>
           <summary>Which versions of Windows does it support?</summary>
@@ -125,7 +127,7 @@
         </details>
         <details>
           <summary>How do I stop playback or uninstall Aura?</summary>
-          <p>Choose <strong>Exit</strong> from Aura’s notification-area menu to stop playback. To remove Aura, uninstall it from your Steam Library and accept the administrator prompt if Windows shows one. Aura then restores the Windows settings it changed.</p>
+          <p>Choose <strong>Exit Aura</strong> in the sidebar to stop playback and close the app. To remove Aura, uninstall it from your Steam Library and accept the administrator prompt if Windows shows one. Aura then restores the Windows settings it changed.</p>
         </details>
       </div>
     </section>
